@@ -1,4 +1,4 @@
-"""``jarvis telemetry`` — query and manage telemetry data."""
+"""``EARTH telemetry`` — query and manage telemetry data."""
 
 from __future__ import annotations
 

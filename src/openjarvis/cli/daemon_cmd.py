@@ -1,4 +1,4 @@
-"""``jarvis start|stop|restart|status`` — daemon management commands."""
+"""``EARTH start|stop|restart|status`` — daemon management commands."""
 
 from __future__ import annotations
 
@@ -351,10 +351,10 @@ def _server_url(host: str, port: int) -> str:
 
 
 def record_server_state(pid: int, host: str, port: int) -> None:
-    """Register a running server so `jarvis status` can find it.
+    """Register a running server so `EARTH status` can find it.
 
-    Called by `jarvis serve` itself, so a server supervised by launchd/systemd
-    (which never goes through `jarvis start`) is still reported as running.
+    Called by `EARTH serve` itself, so a server supervised by launchd/systemd
+    (which never goes through `EARTH start`) is still reported as running.
     """
     _write_pid(pid, host, port, launch_token=os.environ.get(_LAUNCH_TOKEN_ENV))
 
@@ -367,7 +367,7 @@ def clear_server_state(pid: int) -> None:
 
 @click.group()
 def daemon() -> None:
-    """Manage the OpenJarvis server daemon."""
+    """Manage the EARTH server daemon."""
 
 
 @daemon.command()
@@ -383,7 +383,7 @@ def start(
     model_name: str | None,
     agent_name: str | None,
 ) -> None:
-    """Start the OpenJarvis server as a background daemon."""
+    """Start the EARTH server as a background daemon."""
     console = Console(stderr=True)
 
     existing = _read_pid()
@@ -417,7 +417,7 @@ def start(
     # that console — or logging off — delivers CTRL_CLOSE_EVENT and kills the
     # daemon. CREATE_NO_WINDOW gives it its own hidden console, which its
     # children inherit. DETACHED_PROCESS (no console at all) is not enough for a
-    # venv install: ``jarvis.exe``/``python.exe`` there are launcher stubs that
+    # venv install: ``EARTH.exe``/``python.exe`` there are launcher stubs that
     # spawn the real interpreter, and that child, finding no console to inherit,
     # allocates a NEW visible one (a terminal window) that kills the server when
     # closed. The new process group additionally stops a Ctrl-C in the parent
@@ -468,7 +468,7 @@ def start(
         raise click.ClickException(str(registration_error)) from registration_error
 
     console.print(
-        f"[green]OpenJarvis server starting[/green] (launch PID {proc.pid})\n"
+        f"[green]EARTH server starting[/green] (launch PID {proc.pid})\n"
         f"  Requested URL: {_server_url(bind_host, bind_port)}\n"
         f"  Log: {_LOG_FILE}"
     )
@@ -476,12 +476,12 @@ def start(
 
 @daemon.command()
 def stop() -> None:
-    """Stop the running OpenJarvis server daemon."""
+    """Stop the running EARTH server daemon."""
     console = Console(stderr=True)
     # Stop the graphical frontend too. It is a sibling process, not a child of
     # the daemon, so it otherwise outlives `stop` and keeps holding its port —
     # leaving both a GUI that serves pages but fails every request, and a next
-    # `jarvis gui` that dies on "Frontend port 5173 is unavailable".
+    # `EARTH gui` that dies on "Frontend port 5173 is unavailable".
     # Imported here rather than at module scope: gui_cmd is a sibling CLI
     # module and only `stop` needs it.
     from openjarvis.cli.gui_cmd import stop_frontend
@@ -506,7 +506,7 @@ def stop() -> None:
 @daemon.command()
 @click.pass_context
 def restart(ctx: click.Context) -> None:
-    """Restart the OpenJarvis server daemon."""
+    """Restart the EARTH server daemon."""
     console = Console(stderr=True)
     pid = _read_pid()
     previous = _read_state() if pid is not None else {}
@@ -526,7 +526,7 @@ def restart(ctx: click.Context) -> None:
 
 @daemon.command()
 def status() -> None:
-    """Show status of the OpenJarvis server daemon."""
+    """Show status of the EARTH server daemon."""
     console = Console(stderr=True)
     pid = _read_pid()
     if pid is None:

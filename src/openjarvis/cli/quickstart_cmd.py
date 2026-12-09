@@ -1,4 +1,4 @@
-"""``jarvis quickstart`` — guided 5-step setup for new users."""
+"""``EARTH quickstart`` — guided 5-step setup for new users."""
 
 from __future__ import annotations
 
@@ -70,9 +70,9 @@ def _check_model_available(engine_key: str) -> bool:
 def _test_query(engine_key: str) -> str:
     """Run a quick test query and return the response text."""
     try:
-        from openjarvis import Jarvis
+        from openjarvis import EARTH
 
-        j = Jarvis(engine_key=engine_key)
+        j = EARTH(engine_key=engine_key)
         response = j.ask("Say hello in one sentence.")
         j.close()
         return response

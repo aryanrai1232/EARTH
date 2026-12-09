@@ -1,4 +1,4 @@
-"""Locate the starter config presets used by ``jarvis init --preset``.
+"""Locate the starter config presets used by ``EARTH init --preset``.
 
 The presets live in ``configs/openjarvis/examples/*.toml`` at the root of the
 source tree, outside the ``openjarvis`` package. An installed wheel does not

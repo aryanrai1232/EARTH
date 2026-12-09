@@ -36,7 +36,7 @@ import {
   type InferenceSource,
   type MemoryStats,
 } from '../lib/api';
-import { isAutoUpdateDisabled, setAutoUpdateDisabled } from '../components/Desktop/UpdateChecker';
+import { EARTH_UPDATER_CONFIGURED, isAutoUpdateDisabled, setAutoUpdateDisabled } from '../components/Desktop/UpdateChecker';
 
 const CLOUD_KEY_STATUS_CHANGED = 'openjarvis-cloud-key-status-changed';
 
@@ -306,7 +306,11 @@ export function SettingsPage() {
   }, []);
 
   const handleCheckNow = useCallback(async () => {
-    if (!(window as any).__TAURI_INTERNALS__) return;
+    if (!EARTH_UPDATER_CONFIGURED || !(window as any).__TAURI_INTERNALS__) {
+      setUpdateCheckState('latest');
+      setTimeout(() => setUpdateCheckState('idle'), 4000);
+      return;
+    }
     setUpdateCheckState('checking');
     try {
       const { check } = await import('@tauri-apps/plugin-updater');
@@ -414,7 +418,7 @@ export function SettingsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `openjarvis-export-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `earth-export-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -480,7 +484,7 @@ export function SettingsPage() {
         <div className="flex flex-col gap-4">
           {/* Appearance */}
           <Section title="Appearance">
-            <SettingRow label="Theme" description="Choose how OpenJarvis looks">
+            <SettingRow label="Theme" description="Choose how EARTH looks">
               <div className="flex gap-1 p-0.5 rounded-lg" style={{ background: 'var(--color-bg-secondary)' }}>
                 {themeOptions.map((opt) => {
                   const isActive = settings.theme === opt.value;
@@ -573,7 +577,7 @@ export function SettingsPage() {
                 type="password"
                 value={settings.apiKey}
                 onChange={(e) => { updateSettings({ apiKey: e.target.value }); showSaved(); }}
-                placeholder="OPENJARVIS_API_KEY"
+                placeholder="Server API key"
                 autoComplete="off"
                 className="text-sm px-3 py-1.5 rounded-lg outline-none w-56"
                 style={{
@@ -944,33 +948,49 @@ export function SettingsPage() {
 
           {/* Updates */}
           <Section title="Updates">
-            <SettingRow label="Auto-update" description="Check for new desktop builds automatically every 30 minutes">
+            <SettingRow
+              label="Auto-update"
+              description={
+                EARTH_UPDATER_CONFIGURED
+                  ? 'Check for new desktop builds automatically every 30 minutes'
+                  : 'Disabled in EARTH until a dedicated EARTH release feed and signing key are configured'
+              }
+            >
               <button
-                onClick={() => handleAutoUpdateToggle(!autoUpdateEnabled)}
-                className="relative inline-flex h-5 w-9 items-center rounded-full transition-colors"
-                style={{ background: autoUpdateEnabled ? 'var(--color-accent)' : 'var(--color-bg-tertiary)', border: '1px solid var(--color-border)' }}
+                onClick={() => EARTH_UPDATER_CONFIGURED && handleAutoUpdateToggle(!autoUpdateEnabled)}
+                disabled={!EARTH_UPDATER_CONFIGURED}
+                className="relative inline-flex h-5 w-9 items-center rounded-full transition-colors disabled:opacity-50"
+                style={{ background: EARTH_UPDATER_CONFIGURED && autoUpdateEnabled ? 'var(--color-accent)' : 'var(--color-bg-tertiary)', border: '1px solid var(--color-border)' }}
               >
                 <span
                   className="inline-block h-3.5 w-3.5 rounded-full transition-transform"
                   style={{
                     background: 'white',
-                    transform: autoUpdateEnabled ? 'translateX(18px)' : 'translateX(2px)',
+                    transform: EARTH_UPDATER_CONFIGURED && autoUpdateEnabled ? 'translateX(18px)' : 'translateX(2px)',
                   }}
                 />
               </button>
             </SettingRow>
-            <SettingRow label="Check for updates" description="Manually check for a new version right now">
+            <SettingRow
+              label="Check for updates"
+              description={
+                EARTH_UPDATER_CONFIGURED
+                  ? 'Manually check for a new version right now'
+                  : 'Upstream OpenJarvis updates are blocked to protect EARTH customizations'
+              }
+            >
               <button
                 onClick={handleCheckNow}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors"
-                style={{ background: 'var(--color-bg-tertiary)', border: '1px solid var(--color-border)', color: 'var(--color-text)', cursor: 'pointer' }}
-                disabled={updateCheckState === 'checking'}
+                style={{ background: 'var(--color-bg-tertiary)', border: '1px solid var(--color-border)', color: 'var(--color-text)', cursor: EARTH_UPDATER_CONFIGURED ? 'pointer' : 'not-allowed', opacity: EARTH_UPDATER_CONFIGURED ? 1 : 0.6 }}
+                disabled={!EARTH_UPDATER_CONFIGURED || updateCheckState === 'checking'}
               >
                 <RefreshCw size={12} className={updateCheckState === 'checking' ? 'animate-spin' : ''} />
-                {updateCheckState === 'checking' && 'Checking...'}
-                {updateCheckState === 'available' && 'Update available — see banner above'}
-                {updateCheckState === 'latest' && 'Already up to date'}
-                {updateCheckState === 'idle' && 'Check now'}
+                {!EARTH_UPDATER_CONFIGURED && 'Updater disabled'}
+                {EARTH_UPDATER_CONFIGURED && updateCheckState === 'checking' && 'Checking...'}
+                {EARTH_UPDATER_CONFIGURED && updateCheckState === 'available' && 'Update available — see banner above'}
+                {EARTH_UPDATER_CONFIGURED && updateCheckState === 'latest' && 'Already up to date'}
+                {EARTH_UPDATER_CONFIGURED && updateCheckState === 'idle' && 'Check now'}
               </button>
             </SettingRow>
           </Section>
@@ -979,29 +999,11 @@ export function SettingsPage() {
           <Section title="About">
             <div className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>
               <p className="mb-2">
-                <span className="font-semibold" style={{ color: 'var(--color-text)' }}>OpenJarvis</span> — Programming abstractions for on-device AI.
+                <span className="font-semibold" style={{ color: 'var(--color-text)' }}>EARTH</span> — Personal AI Desktop Assistant.
               </p>
               <p className="text-xs" style={{ color: 'var(--color-text-tertiary)' }}>
-                Part of Intelligence Per Watt, a research initiative at Stanford SAIL.
+                EARTH Personal AI Desktop Assistant for Windows. Supports cloud models, local Ollama models, automatic specialist-agent routing, memory, and tool execution.
               </p>
-              <div className="flex gap-3 mt-3 text-xs">
-                <a
-                  href="https://openjarvis.stanford.edu/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: 'var(--color-accent)' }}
-                >
-                  Project site
-                </a>
-                <a
-                  href="https://open-jarvis.github.io/OpenJarvis/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: 'var(--color-accent)' }}
-                >
-                  Documentation
-                </a>
-              </div>
             </div>
           </Section>
         </div>

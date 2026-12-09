@@ -49,4 +49,4 @@ def mining_not_running_hint(cfg: object | None, sidecar_present: bool) -> Option
     """Return a mining hint when configured but no session sidecar exists."""
     if cfg is None or sidecar_present:
         return None
-    return "mining configured but not running - start it with `jarvis mine start`"
+    return "mining configured but not running - start it with `EARTH mine start`"

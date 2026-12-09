@@ -1,4 +1,4 @@
-"""``jarvis gateway start|stop|status|logs`` — multi-channel gateway management."""
+"""``EARTH gateway start|stop|status|logs`` — multi-channel gateway management."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import click
 
 @click.group()
 def gateway() -> None:
-    """Manage the OpenJarvis multi-channel gateway."""
+    """Manage the EARTH multi-channel gateway."""
 
 
 @gateway.command()
@@ -54,7 +54,7 @@ def start(install: bool) -> None:
                 check=False,
             )
     else:
-        click.echo("Starting OpenJarvis gateway (foreground)...")
+        click.echo("Starting EARTH gateway (foreground)...")
         click.echo("Gateway started. Press Ctrl+C to stop.")
 
 

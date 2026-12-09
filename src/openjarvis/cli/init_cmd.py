@@ -1,4 +1,4 @@
-"""``jarvis init`` — detect hardware, generate config, write to disk."""
+"""``EARTH init`` — detect hardware, generate config, write to disk."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ from openjarvis.core.config import (
 )
 from openjarvis.core.ollama_host import ollama_host_from_env
 
-# Engines supported by ``jarvis init --engine``.
+# Engines supported by ``EARTH init --engine``.
 _SUPPORTED_ENGINES = [
     "ollama",
     "vllm",
@@ -85,7 +85,7 @@ def _next_steps_text(engine: str, model: str = "") -> str:
             "  3. Try it out:\n"
             '     jarvis ask "Hello"\n'
             "\n"
-            "  Run `jarvis doctor` to verify your setup."
+            "  Run `EARTH doctor` to verify your setup."
         ),
         "vllm": (
             "Next steps:\n"
@@ -97,7 +97,7 @@ def _next_steps_text(engine: str, model: str = "") -> str:
             "  2. Try it out:\n"
             '     jarvis ask "Hello"\n'
             "\n"
-            "  Run `jarvis doctor` to verify your setup."
+            "  Run `EARTH doctor` to verify your setup."
         ),
         "llamacpp": (
             "Next steps:\n"
@@ -109,7 +109,7 @@ def _next_steps_text(engine: str, model: str = "") -> str:
             "  2. Try it out:\n"
             '     jarvis ask "Hello"\n'
             "\n"
-            "  Run `jarvis doctor` to verify your setup."
+            "  Run `EARTH doctor` to verify your setup."
         ),
         "sglang": (
             "Next steps:\n"
@@ -121,7 +121,7 @@ def _next_steps_text(engine: str, model: str = "") -> str:
             "  2. Try it out:\n"
             '     jarvis ask "Hello"\n'
             "\n"
-            "  Run `jarvis doctor` to verify your setup."
+            "  Run `EARTH doctor` to verify your setup."
         ),
         "mlx": (
             "Next steps:\n"
@@ -133,7 +133,7 @@ def _next_steps_text(engine: str, model: str = "") -> str:
             "  2. Try it out:\n"
             '     jarvis ask "Hello"\n'
             "\n"
-            "  Run `jarvis doctor` to verify your setup."
+            "  Run `EARTH doctor` to verify your setup."
         ),
         "lmstudio": (
             "Next steps:\n"
@@ -146,7 +146,7 @@ def _next_steps_text(engine: str, model: str = "") -> str:
             "  3. Try it out:\n"
             '     jarvis ask "Hello"\n'
             "\n"
-            "  Run `jarvis doctor` to verify your setup."
+            "  Run `EARTH doctor` to verify your setup."
         ),
         "exo": (
             "Next steps:\n\n"
@@ -155,7 +155,7 @@ def _next_steps_text(engine: str, model: str = "") -> str:
             "     exo\n\n"
             "  2. Try it out:\n"
             '     jarvis ask "Hello"\n\n'
-            "  Run `jarvis doctor` to verify your setup."
+            "  Run `EARTH doctor` to verify your setup."
         ),
         "nexa": (
             "Next steps:\n\n"
@@ -164,7 +164,7 @@ def _next_steps_text(engine: str, model: str = "") -> str:
             "     nexa server\n\n"
             "  2. Try it out:\n"
             '     jarvis ask "Hello"\n\n'
-            "  Run `jarvis doctor` to verify your setup."
+            "  Run `EARTH doctor` to verify your setup."
         ),
         "lemonade": (
             "Next steps:\n\n"
@@ -173,7 +173,7 @@ def _next_steps_text(engine: str, model: str = "") -> str:
             "  2. Start the Lemonade server\n\n"
             "  3. Try it out:\n"
             '     jarvis ask "Hello"\n\n'
-            "  Run `jarvis doctor` to verify your setup."
+            "  Run `EARTH doctor` to verify your setup."
         ),
     }
     return steps.get(engine, steps["ollama"])
@@ -290,11 +290,11 @@ def _do_download(engine: str, model: str, spec, console: Console) -> None:
     help="Use a pre-built starter config instead of generating one.",
 )
 @click.option(
-    "--from-bare-jarvis",
+    "--from-bare-EARTH",
     is_flag=True,
     default=False,
     hidden=True,
-    help="Run init non-interactively; called by the bare-jarvis first-run guard.",
+    help="Run init non-interactively; called by the bare-EARTH first-run guard.",
 )
 @click.pass_context
 def init(
@@ -463,7 +463,7 @@ def init(
     DEFAULT_CONFIG_DIR.mkdir(parents=True, exist_ok=True)
     # ``--config`` selects an existing file to install; it is not an alternate
     # output path.  Always activate the selected/generated configuration at
-    # the canonical location that subsequent ``jarvis`` commands load.
+    # the canonical location that subsequent ``EARTH`` commands load.
     toml_content = apply_analytics_choice(
         toml_content, analytics, prompt=not from_bare_jarvis
     )
@@ -520,7 +520,7 @@ sources = ["hackernews", "news_rss"]
     soul_path = DEFAULT_CONFIG_DIR / "SOUL.md"
     if not soul_path.exists():
         soul_path.write_text(
-            "# Agent Persona\n\nYou are Jarvis, a helpful personal AI assistant.\n",
+            "# Agent Persona\n\nYou are EARTH, a helpful personal AI assistant.\n",
             encoding="utf-8",
         )
 

@@ -1,4 +1,4 @@
-"""``jarvis chat`` — interactive multi-turn chat REPL."""
+"""``EARTH chat`` — interactive multi-turn chat REPL."""
 
 from __future__ import annotations
 
@@ -94,7 +94,7 @@ def _read_input(prompt: str = "You> ") -> Optional[str]:
     is_flag=True,
     default=False,
     help=(
-        "Show the model list before chat. Bare ``jarvis`` already does this on a TTY "
+        "Show the model list before chat. Bare ``EARTH`` already does this on a TTY "
         "unless JARVIS_SKIP_MODEL_PICK=1."
     ),
 )
@@ -135,7 +135,7 @@ def chat(
 
     Model: omit ``-m`` to use ``[intelligence] model_chat`` if set, else
     ``default_model``; ``-m smart`` is the same. Use ``--pick-model`` to open the
-    engine list first (bare ``jarvis`` does this on a TTY unless
+    engine list first (bare ``EARTH`` does this on a TTY unless
     ``JARVIS_SKIP_MODEL_PICK=1``).
 
     Commands during chat:
@@ -356,7 +356,7 @@ def chat(
         else ""
     )
     console.print(
-        f"[green bold]OpenJarvis Chat[/green bold]\n"
+        f"[green bold]EARTH Chat[/green bold]\n"
         f"  Engine: [cyan]{_safe_rich_label(engine_name)}[/cyan]  "
         f"Model: [cyan]{_safe_rich_label(model)}[/cyan]"
         f"  Agent: [cyan]{_safe_rich_label(agent_key or 'direct')}[/cyan]\n"

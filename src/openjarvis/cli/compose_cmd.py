@@ -1,4 +1,4 @@
-"""``jarvis compose`` — unified composition CLI for discrete agents and operators."""
+"""``EARTH compose`` — unified composition CLI for discrete agents and operators."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from rich.table import Table
 
 @click.group()
 def compose() -> None:
-    """Compose, run, benchmark, and deploy OpenJarvis configurations.
+    """Compose, run, benchmark, and deploy EARTH configurations.
 
     Recipes are unified TOML configs that wire all five primitives
     (Intelligence, Engine, Agent, Tools, Learning).  They come in two

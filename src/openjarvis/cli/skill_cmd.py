@@ -280,7 +280,7 @@ def _sync_resolver(resolver, console: Console) -> None:
 def install(query: str, with_scripts: bool, force: bool, url: str, yes_dangerous: bool):
     """Install a skill from a source.
 
-    Example: ``jarvis skill install hermes:apple-notes``
+    Example: ``EARTH skill install hermes:apple-notes``
     """
     console = Console()
     source, name = _parse_source_query(query)

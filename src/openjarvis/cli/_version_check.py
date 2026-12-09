@@ -1,4 +1,4 @@
-"""Check for newer OpenJarvis releases on PyPI."""
+"""Check for newer EARTH releases on PyPI."""
 
 from __future__ import annotations
 
@@ -56,7 +56,13 @@ _OPT_OUT_ENV_VARS = ("OPENJARVIS_NO_UPDATE_CHECK",)
 
 
 def _check_disabled() -> bool:
-    """Return True when the user has opted out of update checks."""
+    """Return True when the user has opted out of update checks.
+
+    Upstream OpenJarvis PyPI version checks are disabled in EARTH to prevent
+    accidental overwrites with upstream OpenJarvis releases.
+    """
+    if not os.environ.get("EARTH_UPDATE_FEED"):
+        return True
     for name in _OPT_OUT_ENV_VARS:
         raw = os.environ.get(name, "")
         if raw and raw.strip().lower() not in ("", "0", "false", "no", "off"):
@@ -138,7 +144,7 @@ def _do_check() -> None:
                 "" if cmd == "jarvis self-update" else "Or run: jarvis self-update\n"
             )
             sys.stderr.write(
-                f"\033[33mA new version of OpenJarvis is available "
+                f"\033[33mA new version of EARTH is available "
                 f"(v{current} → v{latest})\n"
                 f"Update: {cmd}\n"
                 f"{alternative}\033[0m\n"

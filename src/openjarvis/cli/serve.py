@@ -1,4 +1,4 @@
-"""``jarvis serve`` — OpenAI-compatible API server."""
+"""``EARTH serve`` — OpenAI-compatible API server."""
 
 from __future__ import annotations
 
@@ -69,7 +69,7 @@ def _inject_serve_tool_deps(
     memory_backend: object = None,
     channel_backend: object = None,
 ) -> None:
-    """Inject runtime dependencies into resolved ``jarvis serve`` tools."""
+    """Inject runtime dependencies into resolved ``EARTH serve`` tools."""
     if not tools:
         return
     from openjarvis.system.builder import SystemBuilder
@@ -93,7 +93,7 @@ def _build_serve_tools(
     channel_backend: object = None,
     managed_mcp_tools: list | None = None,
 ) -> list:
-    """Instantiate configured tools for ``jarvis serve`` and wire dependencies."""
+    """Instantiate configured tools for ``EARTH serve`` and wire dependencies."""
     import openjarvis.tools  # noqa: F401  # trigger registration
     from openjarvis.core.registry import ToolRegistry
     from openjarvis.tools._paths import file_tool_kwargs
@@ -229,7 +229,7 @@ def serve(
         )
         sys.exit(1)
 
-    # Tool credentials saved through the browser UI live in the OpenJarvis
+    # Tool credentials saved through the browser UI live in the EARTH
     # credential store. Restore them before engines and tools are constructed
     # so availability checks and tool instances see the same environment.
     inject_credentials()
@@ -803,7 +803,7 @@ def serve(
     )
 
     console.print(
-        f"[green]Starting OpenJarvis API server[/green]\n"
+        f"[green]Starting EARTH API server[/green]\n"
         f"  Engine: [cyan]{engine_name}[/cyan]\n"
         f"  Model:  [cyan]{model_name}[/cyan]\n"
         f"  Agent:  [cyan]{agent_key or 'none'}[/cyan]\n"

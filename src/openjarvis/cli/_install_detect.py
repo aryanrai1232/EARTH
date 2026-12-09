@@ -1,5 +1,5 @@
-"""Detect how OpenJarvis was installed so we can show the right upgrade
-command (and run the right upgrade command for ``jarvis self-update``).
+"""Detect how EARTH was installed so we can show the right upgrade
+command (and run the right upgrade command for ``EARTH self-update``).
 
 Three install paths are supported today:
 
@@ -10,7 +10,7 @@ Three install paths are supported today:
   ``uv tool upgrade openjarvis``.
 - **Editable git checkout** (``uv sync`` / ``pip install -e .`` from a
   cloned repo). The package's ``__file__`` is inside a working tree
-  with a ``.git`` directory at the repo root. ``jarvis self-update`` repairs
+  with a ``.git`` directory at the repo root. ``EARTH self-update`` repairs
   shallow Git history, fast-forwards the checkout, and rebuilds package metadata
   in the running environment without removing extras.
 
@@ -29,7 +29,7 @@ from typing import Optional
 
 @dataclass(frozen=True)
 class InstallInfo:
-    """How OpenJarvis was installed."""
+    """How EARTH was installed."""
 
     kind: str  # "pypi" | "uv-tool" | "editable-git" | "unknown"
     upgrade_command: str

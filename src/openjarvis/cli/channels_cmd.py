@@ -1,4 +1,4 @@
-"""``jarvis channels`` — manage messaging channels for the agent."""
+"""``EARTH channels`` — manage messaging channels for the agent."""
 
 from __future__ import annotations
 

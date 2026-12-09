@@ -27,7 +27,7 @@ _LOCAL_TTS_BACKENDS = frozenset({"kokoro"})
 
 # Backend selection is shared with the API server and lives in
 # openjarvis.speech._tts_discovery. Importing that at module level would pull
-# the whole speech stack -- numpy included -- into every `jarvis` invocation,
+# the whole speech stack -- numpy included -- into every `EARTH` invocation,
 # which tests/cli/test_cli.py guards against, so these aliases resolve lazily.
 _LAZY_TTS_NAMES = {
     "_TTS_BACKEND_ORDER": "TTS_BACKEND_ORDER",
@@ -221,7 +221,7 @@ def record_voice(
         console.print(
             "[red]No speech-to-text backend available. "
             "Install the voice dependencies with: "
-            "pip install 'OpenJarvis[speech]', or configure a healthy "
+            "pip install 'EARTH[speech]', or configure a healthy "
             "OpenAI/Deepgram backend.[/red]"
         )
         return VOICE_EXIT

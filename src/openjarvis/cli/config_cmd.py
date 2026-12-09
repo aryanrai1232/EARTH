@@ -1,4 +1,4 @@
-"""``jarvis config`` — configuration inspection commands."""
+"""``EARTH config`` — configuration inspection commands."""
 
 from __future__ import annotations
 
@@ -278,23 +278,22 @@ config.add_command(show_group, "show")
 
 @config.command("path")
 def show_path() -> None:
-    """Print the resolved OpenJarvis directories (home, config, cache).
+    """Print the resolved EARTH directories (home, config, cache).
 
-    All OpenJarvis state lives under a single root, resolved in priority
-    order: ``$OPENJARVIS_HOME`` > ``$XDG_DATA_HOME/openjarvis`` >
-    ``~/.openjarvis``. Use this to confirm where your data is stored after
-    setting an override.
+    All EARTH state lives under a single root directory, resolved using
+    the configured home override, XDG data directory, or default location.
+    Use this command to confirm where your data is stored.
     """
     from openjarvis.core.paths import get_cache_dir, get_config_dir, get_config_path
 
     console = Console(stderr=True)
     home = get_config_dir()
     override = (
-        "OPENJARVIS_HOME"
+        "Custom home override"
         if os.environ.get("OPENJARVIS_HOME")
-        else "XDG_DATA_HOME"
+        else "XDG data directory"
         if os.environ.get("XDG_DATA_HOME")
-        else "default (~/.openjarvis)"
+        else "Default application directory"
     )
     table = Table(show_header=True, header_style="bold")
     table.add_column("Directory")
@@ -346,7 +345,7 @@ def _coerce_value(value: str, target_type: type) -> object:
 @click.argument("key")
 @click.argument("value")
 def set_config(key: str, value: str) -> None:
-    """Set a configuration value (e.g. jarvis config set engine.ollama.host URL)."""
+    """Set a configuration value (e.g. earth config set engine.ollama.host URL)."""
     import tomlkit
 
     from openjarvis.core.config import DEFAULT_CONFIG_DIR, validate_config_key

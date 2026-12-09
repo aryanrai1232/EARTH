@@ -1,4 +1,4 @@
-"""``jarvis agents`` — persistent agent lifecycle management."""
+"""``EARTH agents`` — persistent agent lifecycle management."""
 
 from __future__ import annotations
 

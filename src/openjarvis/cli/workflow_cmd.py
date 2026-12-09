@@ -1,4 +1,4 @@
-"""``jarvis workflow`` — workflow management commands."""
+"""``EARTH workflow`` — workflow management commands."""
 
 from __future__ import annotations
 

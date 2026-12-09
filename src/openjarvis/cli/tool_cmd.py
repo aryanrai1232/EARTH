@@ -1,4 +1,4 @@
-"""``jarvis tool`` — tool management commands."""
+"""``EARTH tool`` — tool management commands."""
 
 from __future__ import annotations
 

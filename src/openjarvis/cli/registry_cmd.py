@@ -1,4 +1,4 @@
-"""``jarvis registry`` — registry inspection commands."""
+"""``EARTH registry`` — registry inspection commands."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""``jarvis add`` — quick MCP server setup."""
+"""``EARTH add`` — quick MCP server setup."""
 
 from __future__ import annotations
 
